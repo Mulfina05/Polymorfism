@@ -1,0 +1,83 @@
+from abc import ABC, abstractmethod
+
+# ===============================
+# KELAS DASAR (ABSTRACT CLASS)
+# ===============================
+class Pegawai(ABC):
+    def __init__(self, nama, jabatan):
+        self.nama = nama
+        self.jabatan = jabatan
+
+    @abstractmethod
+    def hitung_gaji(self):
+        pass
+
+    def info(self):
+        print(f"👤 Nama: {self.nama} | Jabatan: {self.jabatan}")
+
+# ===============================
+# KELAS TURUNAN
+# ===============================
+class Manajer(Pegawai):
+    def __init__(self, nama, tunjangan):
+        super().__init__(nama, "Manajer")
+        self.tunjangan = tunjangan
+
+    def hitung_gaji(self):
+        gaji_pokok = 8000000
+        total = gaji_pokok + self.tunjangan
+        print(f"💰 Total Gaji (Manajer): Rp{total:,}")
+        return total
+
+
+class Staf(Pegawai):
+    def __init__(self, nama, lembur):
+        super().__init__(nama, "Staf")
+        self.lembur = lembur
+
+    def hitung_gaji(self):
+        gaji_pokok = 5000000
+        total = gaji_pokok + (self.lembur * 50000)
+        print(f"💰 Total Gaji (Staf): Rp{total:,}")
+        return total
+
+
+class Magang(Pegawai):
+    def __init__(self, nama, durasi_bulan):
+        super().__init__(nama, "Magang")
+        self.durasi_bulan = durasi_bulan
+
+    def hitung_gaji(self):
+        gaji_per_bulan = 1000000
+        total = self.durasi_bulan * gaji_per_bulan
+        print(f"💰 Total Uang Saku (Magang): Rp{total:,}")
+        return total
+
+
+# ===============================
+# FUNGSI UTAMA
+# ===============================
+def main():
+    print("="*45)
+    print("🏢 SISTEM INFORMASI GAJI PEGAWAI PERUSAHAAN X")
+    print("="*45)
+
+    daftar_pegawai = [
+        Manajer("SEHUN", tunjangan=3000000),
+        Staf("RAYHAN", lembur=10),
+        Magang("CLARA", durasi_bulan=3)
+    ]
+
+    print("\n📋 DAFTAR PEGAWAI:")
+    for pegawai in daftar_pegawai:
+        pegawai.info()
+        pegawai.hitung_gaji()
+        print("-"*45)
+
+    print("\n✅ Semua data gaji berhasil diproses!")
+
+# ===============================
+# EKSEKUSI PROGRAM
+# ===============================
+if __name__ == "__main__":
+    main()
